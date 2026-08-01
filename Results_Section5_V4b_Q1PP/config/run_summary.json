@@ -1,0 +1,14 @@
+{
+  "status": "completed",
+  "elapsed_seconds": 54105.73952509998,
+  "profile": "full",
+  "n_seeds": 30,
+  "device": "cuda",
+  "requested_blocks": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "ablation"
+  ]
+}
