@@ -29,7 +29,7 @@ For a **specified reference law** $\nu$, the latent Kullback–Leibler ambiguity
 
 $$
 \mathcal Q_\varepsilon(\nu)
-=\bigl\{q\ll\nu:\ D_{\mathrm{KL}}(q\Vert\nu)\le\varepsilon\bigr\}.
+=\left\{q\ll\nu:\ D_{\mathrm{KL}}(q\Vert\nu)\le\varepsilon\right\}.
 $$
 
 The reference $\nu$ can be a fitted continuous mixing law or a realized finite empirical measure of latent scenarios. These are **different optimization problems**. Neither reference is assumed to equal the unknown data-generating distribution.
@@ -43,13 +43,13 @@ For the maintained **linear portfolio loss** $L_x=-x^\top Y$, consider
 $$
 \mathcal R_{\beta,\varepsilon}^{\nu}(x)
 =\sup_{q\in\mathcal Q_\varepsilon(\nu)}
-\operatorname{CVaR}_{\beta}^{P_q}(L_x).
+\mathrm{CVaR}_{\beta}^{P_q}(L_x).
 $$
 
 Define the conditional standardized excess loss
 
 $$
-g(a,\xi)=\mathbb E\big[(\sqrt{\xi}\,Z_1-a)_+\big],
+g(a,\xi)=\mathbb E\left[(\sqrt{\xi}\,Z_1-a)_+\right],
 \qquad Z_1\sim\mathcal N(0,1).
 $$
 
@@ -60,7 +60,7 @@ $$
 =\inf_{a\in\mathbb R,\,\rho>0}
 \left\{a+\frac{\rho}{1-\beta}
 \left[\varepsilon+
-\log\mathbb E_{\nu}\!\left[\exp\!\left(\frac{g(a,\Xi)}{\rho}\right)\right]
+\log\mathbb E_{\nu}\left[\exp\left(\frac{g(a,\Xi)}{\rho}\right)\right]
 \right]\right\}.
 $$
 
