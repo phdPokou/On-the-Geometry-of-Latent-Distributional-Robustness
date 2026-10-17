@@ -28,8 +28,7 @@ where the conditional location $\mu$ and dispersion matrix $\Sigma$ remain fixed
 For a **specified reference law** $\nu$, the latent Kullback–Leibler ambiguity set is
 
 $$
-\mathcal Q_\varepsilon(\nu)
-=\left\{q\ll\nu:\ D_{\mathrm{KL}}(q\Vert\nu)\le\varepsilon\right\}.
+\mathcal Q_\varepsilon(\nu) = \{q\ll\nu \mid D_{\mathrm{KL}}(q\Vert\nu)\le\varepsilon\}.
 $$
 
 The reference $\nu$ can be a fitted continuous mixing law or a realized finite empirical measure of latent scenarios. These are **different optimization problems**. Neither reference is assumed to equal the unknown data-generating distribution.
@@ -41,27 +40,19 @@ The method does **not** provide unrestricted robustness to changes in conditiona
 For the maintained **linear portfolio loss** $L_x=-x^\top Y$, consider
 
 $$
-\mathcal R_{\beta,\varepsilon}^{\nu}(x)
-=\sup_{q\in\mathcal Q_\varepsilon(\nu)}
-\mathrm{CVaR}_{\beta}^{P_q}(L_x).
+\mathcal R_{\beta,\varepsilon}^{\nu}(x) = \sup_{q\in\mathcal Q_\varepsilon(\nu)} \mathrm{CVaR}_{\beta}^{P_q}(L_x).
 $$
 
 Define the conditional standardized excess loss
 
 $$
-g(a,\xi)=\mathbb E\left[(\sqrt{\xi}\,Z_1-a)_+\right],
-\qquad Z_1\sim\mathcal N(0,1).
+g(a,\xi)=\mathbb E[(\sqrt{\xi}\,Z_1-a)_+], \qquad Z_1\sim\mathcal N(0,1).
 $$
 
 Under the assumptions stated in the manuscript, including compact convex portfolio feasibility and a **positive exponential moment of $\sqrt{\Xi}$ under $\nu$**, the minimax interchange and entropic duality yield an equality of optimal values:
 
 $$
-\kappa_{\beta,\varepsilon}^{\nu}
-=\inf_{a\in\mathbb R,\,\rho>0}
-\left\{a+\frac{\rho}{1-\beta}
-\left[\varepsilon+
-\log\mathbb E_{\nu}\left[\exp\left(\frac{g(a,\Xi)}{\rho}\right)\right]
-\right]\right\}.
+\kappa_{\beta,\varepsilon}^{\nu} = \inf_{a\in\mathbb R,\,\rho>0} \left(a + \frac{\rho}{1-\beta} \left[\varepsilon + \log\mathbb E_{\nu}\left(\exp\left(\frac{g(a,\Xi)}{\rho}\right)\right)\right]\right).
 $$
 
 The infimum need not be attained at a strictly positive dual multiplier. For a continuous reference, the expectation may still require numerical integration; the variational identity does not make that integral a finite sum.
@@ -71,22 +62,26 @@ The infimum need not be attained at a strictly positive dual multiplier. For a c
 The fixed Gaussian scale-mixture kernel gives
 
 $$
-\mathcal R_{\beta,\varepsilon}^{\nu}(x)
-=-\mu^\top x+\kappa_{\beta,\varepsilon}^{\nu}\sqrt{x^\top\Sigma x}.
+\mathcal R_{\beta,\varepsilon}^{\nu}(x) = -\mu^\top x + \kappa_{\beta,\varepsilon}^{\nu}\sqrt{x^\top\Sigma x}.
 $$
 
 The risk coefficient is independent of the portfolio allocation. It is nonnegative, nondecreasing and concave as a function of the KL radius under the stated assumptions. With a nonempty compact polyhedral feasible set, allocation reduces to a **second-order cone program**:
 
 $$
-\min_{x,t}\;-\mu^\top x+\kappa_{\beta,\varepsilon}^{\nu}t
-\quad\text{subject to}\quad
-\|\Sigma^{1/2}x\|_2\le t,\;x\in\mathcal X.
+\min_{x,t}\;-\mu^\top x+\kappa_{\beta,\varepsilon}^{\nu}t \quad\text{subject to}\quad \|\Sigma^{1/2}x\|_2\le t,\;x\in\mathcal X.
 $$
 
 Thus the numerical procedure separates evaluation of the scalar robust coefficient from portfolio allocation.
 
 ### 1.4. Finite latent references and limitations
 
+For stored nonnegative scenarios $\xi^{(1)},\ldots,\xi^{(M)}$, the fixed empirical reference is
+
+$$
+\nu_M=\frac1M\sum_{j=1}^{M}\delta_{\xi^{(j)}}.
+$$
+
+Replacing the reference expectation by a finite average is **exact for the realized discrete reference** $\nu_M$. It is not, on its own, a convergence guarantee for the optimized value or portfolio under a continuous fitted law.
 For stored nonnegative scenarios $\xi^{(1)},\ldots,\xi^{(M)}$, the fixed empirical reference is
 
 $$
