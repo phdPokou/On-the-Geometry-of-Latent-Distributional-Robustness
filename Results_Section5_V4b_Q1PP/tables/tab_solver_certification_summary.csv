@@ -1,2 +1,0 @@
-n_runs,convergence_rate,median_residual,max_residual,maximum_feasibility_violation,rescue_rate,max_objective_gap
-240,0.0,0.009874957470709388,0.02390813536378835,3.3306690738754696e-16,1.0,0.003105412997252645
